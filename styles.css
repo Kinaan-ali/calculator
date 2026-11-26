@@ -1,0 +1,60 @@
+body {
+    background-color: rgba(78, 21, 21, 0.762);
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+    padding: 1rem; /* keeps the .content off the edges of phones */
+    justify-content: center;
+    align-items: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 40px;
+    max-width: 20rem;
+    height: 33rem;
+    max-height: 65vh;
+    min-height: 25rem;
+    padding: 2rem;
+    background-color: #722F37;
+    gap: 45px;
+}
+
+#screen {
+    background-color: #b1afafbf;
+    padding: 15%;
+    
+    border-radius: 8px;
+}
+
+#operations {
+    display: flex;
+
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: #b1afaf;
+    padding: 1rem;
+    min-height: 20rem;
+    border-radius: 8px;
+    gap: 6px;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    width: 23%;
+    font-size: larger;
+    font-weight: bold;
+    color: #b1afaf;
+    /* color: #5B262C; */
+    border: solid #696868;
+    background-color: #696868;
+}
+
