@@ -86,6 +86,7 @@ function multDiv (equation) {
     console.log(equation);
     multiDiviPatt = true;
     addSub = true;
+    percentage = true;
     console.log("prev result:");
     console.log(prevResult);
     if (historyRes === true && /[\+\-\*\/]/.test(equation[0]) === true) {
