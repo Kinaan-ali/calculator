@@ -14,6 +14,15 @@ function calculation (token) {
     
 }
 
+function removeEmptyStrings (equation) {
+    for (let i = 0; i < equation.length; i++) {
+        if (equation[i] === "") {
+            equation.splice(i, 1);
+            i -= 1;
+        }
+    }
+}
+
 
 function multDiv (equation) {
     console.log("multdiv called");
@@ -48,7 +57,6 @@ function multDiv (equation) {
                 } 
             }
         }
-             
             
     }
 
@@ -80,16 +88,7 @@ function multDiv (equation) {
         }
     }
 
-    while (finalAdd) {
-        for (let i = 0; i < equation.length; i++) {
-            result += Number(equation[i]);
-        }
-        
-        equation.splice(0, equation.length, result); 
-        result = 0;
-        finalAdd = false;
-        
-    }
+    
 
 }
 
@@ -99,6 +98,7 @@ function brackets(splitEquation) {
     console.log(splitEquation);
     let bracketArray = [];
     while (bracketsCon) {
+        let numberToMultiply = 0;
         //check if brackets are in the equation
         if (!/[\(\)]/.test(splitEquation)) {
             //if no brackets are left within the equation, the condition is false and break out the loop
@@ -119,8 +119,33 @@ function brackets(splitEquation) {
             multDiv(bracketArray);
             //remove the brackets and the numbers between them from the starting array
             if (bracketArray[0] !== undefined) {
-                splitEquation.splice(startingBracket, ((closingBracket - startingBracket) + 1), bracketArray[0]);
+                if (startingBracket > 0) {
+                    const prevToken = splitEquation[startingBracket - 1];
+                    if (prevToken !== "" && prevToken !== undefined) {
+                        const prevNum = Number(prevToken);
+                        if (!Number.isNaN(prevNum)) {
+                            if (prevToken === "-") {
+                                
+                            }
+                            bracketArray[0] *= prevNum;
+                            
+                        }
+                    } 
+                    if (prevToken === "-") {
+                        bracketArray[0] *= -1;
+                        splitEquation.splice(startingBracket-1, (closingBracket - startingBracket)+1, bracketArray[0]);
+                        bracketArray = [];   
+                    } else {
+                        splitEquation.splice(startingBracket-1, (closingBracket - startingBracket)+1, bracketArray[0]);
+                        bracketArray = [];  
+                    }
+                    
+                    
+                    
+                } else {
+                splitEquation.splice(startingBracket, (closingBracket - startingBracket)+1, bracketArray[0]);
                 bracketArray = [];
+                }
             }
             //leaves the loop and checks again if there is anymore left
 
@@ -154,31 +179,20 @@ function operation () {
         .replace(/\(/g, " ( ")
         .replace(/\)/g, " ) ")
         .replace(/--/g, " + ")
-        .replace(/-\+/g, " - ")
         .replace(/-/g, " - ");
     
     let splitEquation = equation.split(" ");
-    let orderedEquation = [];
+    console.log("operation function start:")
+    console.log(splitEquation);
+    removeEmptyStrings(splitEquation);
+    console.log("after removeEmptyString function");
     console.log(splitEquation);
 
-    for (let i = 0; i < splitEquation.length; i++) {
-        let numBef = 0;
-        let numAft = 0;
-
-
-        //keep negative numbers as negative
-        if (splitEquation[i] === "-" && splitEquation[i - 1] === "") {
-            splitEquation[i] = -1 * Number(splitEquation[i + 1]);
-            splitEquation.splice(i + 1, 1); // remove item after "-"
-            splitEquation.splice(i - 1, 1); // remove leading ""
-            i = Math.max(0, i - 1);
-        } else if (splitEquation[i] === "-") {
-            splitEquation[i] = -1 * Number(splitEquation[i + 1]);
-            splitEquation.splice(i + 1, 1); // remove the "2" after "-"
-        }
-    }
+    
     brackets(splitEquation);
+    console.log("^the bracket function was called and returend this")
     multDiv(splitEquation);
+    console.log("^the multdiv function was called, this should be after the bracket")
 
 
     //now add the results
@@ -196,9 +210,10 @@ function operation () {
     }
     equation = "";
     splitEquation= [];
+    console.log("result:")
     console.log(result);
     result = 0;
-    console.log(orderedEquation);
+    
 }
 
 
