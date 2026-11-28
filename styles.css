@@ -21,13 +21,22 @@ body {
     min-height: 25rem;
     padding: 2rem;
     background-color: #722F37;
-    gap: 45px;
+    gap: 38px;
 }
 
 #screen {
     background-color: #b1afafbf;
-    padding: 15%;
-    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    /* font-weight: bold;
+    font-size: 3rem;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #5e232a; */
+
+    padding: 0.6rem;
+    min-height: 6.2rem;
     border-radius: 8px;
 }
 
@@ -58,3 +67,20 @@ button {
     background-color: #696868;
 }
 
+#lower, #upper {
+    display: flex;
+}
+
+#lower {
+    font-weight: bold;
+    font-size: 3rem;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #5e232a;
+}
+
+#upper {
+    font-weight: bold;
+    font-size: 1.2rem;
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #5e232a88;
+}

@@ -3,14 +3,17 @@ let equation = "";
 let multiDiviPatt = true;
 let bracketsCon = true;
 let addSub = true;
-let finalAdd = true;
+let error = false;
+
 let result = 0;
 function calculation (token) {
     if (token === "=") {
         return;
     }
     equation = equation + token;
+    lowerScr.textContent = equation;
     console.log(equation);
+
     
 }
 
@@ -42,25 +45,58 @@ function multDiv (equation) {
                 multiDiviPatt = false;
                 break;
             }
-            if (i > 0 && i < equation.length - 1) {
-                if (/\*/.test(equation[i]) || /\//.test(equation[i])) {
-                    if (/\*/.test(equation[i])) {
-                        numBef = Number(equation[i-1]);
+            
+            if (/\*/.test(equation[i]) || /\//.test(equation[i])) {
+                // if (/\*/.test(equation[i])) {
+                //     numBef = Number(equation[i-1]);
+                //     numAft = Number(equation[i+1]);
+                //     let multResult = numBef * numAft;
+
+                //     equation.splice(i - 1, 3, multResult);
+                //     i = Math.max(-1, i - 2);
+                // } 
+                if (/\*/.test(equation[i])) {
+                
+                    numBef = Number(equation[i-1]);
+                    if (i > 0 && !Number.isNaN(numBef)) {
                         numAft = Number(equation[i+1]);
                         let multResult = numBef * numAft;
-
                         equation.splice(i - 1, 3, multResult);
                         i = Math.max(-1, i - 2);
-                    } 
-                    if (/\//.test(equation[i])) {
-                        numBef = Number(equation[i-1]);
+                    } else {
+                        numAft = Number(equation[i+1])
+                        
+                        multiDiviPatt = false;
+                        equation.splice();
+                        error = true;
+                    }
+                    
+                } 
+                    // if (/\//.test(equation[i])) {
+                    //     numBef = Number(equation[i-1]);
+                    //     numAft = Number(equation[i+1]);
+                    //     let divResult = numBef / numAft;
+                    //     equation.splice(i - 1, 3, divResult);
+                    //     i = Math.max(-1, i - 2);
+                    // }
+                if (/\//.test(equation[i])) {
+                    
+                    numBef = Number(equation[i-1]);
+                    if (i > 0 && !Number.isNaN(numBef)) {
                         numAft = Number(equation[i+1]);
-                        let divResult = numBef / numAft;
+                        let multResult = numBef / numAft;
                         equation.splice(i - 1, 3, divResult);
                         i = Math.max(-1, i - 2);
-                    } 
+                    } else {
+                        numAft = Number(equation[i+1])
+                        multiDiviPatt = false;
+                        equation.splice();
+                        error = true;
+                    }
+                    
                 } 
-            }
+            } 
+            
         }
             
     }
@@ -87,12 +123,20 @@ function multDiv (equation) {
                     }
                     
                 } 
-                if (equation[i] === "+") {
+                
+                if (equation[i] === "+" ) {
+                    
                     numBef = Number(equation[i-1]);
-                    numAft = Number(equation[i+1]);
-                    let addResult = numBef + numAft;
-                    equation.splice(i - 1, 3, addResult);
-                    i = Math.max(-1, i - 2);
+                    if (i > 0 && !Number.isNaN(numBef)) {
+                        numAft = Number(equation[i+1]);
+                        let addResult = numBef + numAft;
+                        equation.splice(i - 1, 3, addResult);
+                        i = Math.max(-1, i - 2);
+                    } else {
+                        numAft = equation[i+1]
+                        equation.splice(i, 2, numAft);
+                    }
+                    
                 } 
             }
         }
@@ -219,19 +263,29 @@ function operation () {
         const raw = splitEquation[i];
         const num = Number(raw);
         
-
-        if (raw !== "" && !Number.isNaN(num)) {
-            result += num;
+        if (error === false) {
+            if (raw !== "" && !Number.isNaN(num)) {
+                result += num;
+            }
+        } else {
+            console.log("SyntaxError");
         }
         
 
 
     }
+    
+    lowerScr.textContent = result;
+    equation = equation
+        .replace(/\*/g, "×")
+        .replace(/\//g, "÷")
+    upperScr.textContent = equation;
     equation = "";
     splitEquation= [];
     console.log("result:")
     console.log(result);
     result = 0;
+    
     
 }
 
@@ -242,5 +296,14 @@ for (let i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', () => calculation(btns[i].textContent))
     
 }
+// for (let i = 0; i < btns.length; i++) {
+//     btns[i].addEventListener('click', () => calculation(btns[i].textContent))
+// }
+
+screen = document.getElementById("screen");
+upperScr = document.getElementById("upper");
+
+lowerScr = document.getElementById("lower");
+
 
 equals.addEventListener('click', () => operation(equation))
