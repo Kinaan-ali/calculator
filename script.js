@@ -1,4 +1,4 @@
-
+let counter = 0;
 let equation = "";
 let multiDiviPatt = true;
 let bracketsCon = true;
@@ -21,12 +21,6 @@ let equals = document.getElementById("equals");
 // let clrBtn = document.getElementById("clear");
 for (let i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', () => calculation(btns[i].textContent))
-    // btns[i].addEventListener('mouseenter', () => {
-    //     btns[i].style.backgroundColor = "#5251518e";
-    // })
-    // btns[i].addEventListener('mouseleave', () => {
-    //     btns[i].style.backgroundColor = "#696868";
-    // })
 }
 equals.addEventListener('click', () => operation(equation))
 
@@ -40,10 +34,15 @@ function calculation (token) {
     if (token === "=") {
         return;
     } else if (token === "del") {
-        equation = equation.slice(0, -1);
-        lowerScr.textContent = equation;
+        if (equation === "") {
+            lowerScr.textContent = 0;
+        } else {
+            equation = equation.slice(0, -1);
+            lowerScr.textContent = equation;
+            
+            upperScr.textContent = "";
+        }
         
-        upperScr.textContent = "";
     } else if (token === "AC") {
         equation = "";
         lowerScr.textContent = 0;
@@ -55,8 +54,10 @@ function calculation (token) {
     } else {
         equation = equation + token;
         lowerScr.textContent = equation;
+        if (counter > 0) {
+            upperScr.textContent = prevResult;
+        }
         
-        upperScr.textContent = "";
         console.log(equation);
     }
     // equation = equation + token;
@@ -306,7 +307,7 @@ function brackets(splitEquation) {
 
 
 function operation () {
-    
+    counter += 1;
     bracketsCon = true;
     
     
