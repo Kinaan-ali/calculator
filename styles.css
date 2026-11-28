@@ -2,6 +2,8 @@ body {
     background-color: rgba(78, 21, 21, 0.762);
 }
 
+
+
 .container {
     display: flex;
     min-height: 100vh;
@@ -65,6 +67,20 @@ button {
     /* color: #5B262C; */
     border: solid #696868;
     background-color: #696868;
+
+    transition: transform 0.08s ease;
+    background-color: 0.12s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    /* background-color: #5251518e;
+    border-color: #5251518e; */
+    filter: brightness(1.06);
+}
+
+button:active {
+    transform: translateY(2px) scale(0.98);
 }
 
 #lower, #upper {

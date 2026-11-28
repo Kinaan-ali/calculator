@@ -3,6 +3,7 @@ let equation = "";
 let multiDiviPatt = true;
 let bracketsCon = true;
 let addSub = true;
+let percentage = true;
 let error = false;
 let prevResult = 0;
 let historyRes = false;
@@ -20,7 +21,12 @@ let equals = document.getElementById("equals");
 // let clrBtn = document.getElementById("clear");
 for (let i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', () => calculation(btns[i].textContent))
-    
+    // btns[i].addEventListener('mouseenter', () => {
+    //     btns[i].style.backgroundColor = "#5251518e";
+    // })
+    // btns[i].addEventListener('mouseleave', () => {
+    //     btns[i].style.backgroundColor = "#696868";
+    // })
 }
 equals.addEventListener('click', () => operation(equation))
 
@@ -92,6 +98,20 @@ function multDiv (equation) {
         multiDiviPatt = false;
         addSub = false;
         
+    }
+    while(percentage) {
+        for (let i = 0; i < equation.length; i++) {
+            if (!/%/.test(equation)) {
+                percentage = false;
+                break;
+            } 
+            
+            percentIndex = equation.indexOf("%");
+            numBef = Number(equation[percentIndex-1]);
+            let numPerc = (numBef/100);
+            equation.splice((percentIndex-1), 2, numPerc);
+            
+        }
     }
 
     while(multiDiviPatt) {
@@ -297,7 +317,8 @@ function operation () {
         .replace(/\+/g, " + ")
         .replace(/\(/g, " ( ")
         .replace(/\)/g, " ) ")
-        .replace(/--/g, " + ")
+        .replace(/--/g, " + ") 
+        .replace(/%/g, " % ") 
         .replace(/-/g, " - ");
     
     let splitEquation = equation.split(" ");
@@ -324,6 +345,7 @@ function operation () {
                 result += num;
             }
             historyRes = true;
+            result = Math.round(result * 100) / 100;
             lowerScr.textContent = result;
             prevResult = result;
             equation = equation
