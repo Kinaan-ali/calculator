@@ -4,6 +4,7 @@ let multiDiviPatt = true;
 let bracketsCon = true;
 let addSub = true;
 let error = false;
+
 let screen = document.getElementById("screen");
 let upperScr = document.getElementById("upper");
 
