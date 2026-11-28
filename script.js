@@ -4,7 +4,8 @@ let multiDiviPatt = true;
 let bracketsCon = true;
 let addSub = true;
 let error = false;
-
+let prevResult = 0;
+let historyRes = false;
 let screen = document.getElementById("screen");
 let upperScr = document.getElementById("upper");
 
@@ -40,6 +41,8 @@ function calculation (token) {
     } else if (token === "AC") {
         equation = "";
         lowerScr.textContent = 0;
+        historyRes = false;
+        prevResult = 0;
         
         upperScr.textContent = "";
         console.log(equation);
@@ -76,7 +79,15 @@ function multDiv (equation) {
     console.log(equation);
     multiDiviPatt = true;
     addSub = true;
-    finalAdd = true;
+    console.log("prev result:");
+    console.log(prevResult);
+    if (historyRes === true && /[\+\-\*\/]/.test(equation[0]) === true) {
+        equation.unshift(prevResult);
+    }
+    console.log("pushed equation");
+    console.log(equation);
+
+
     if (equation.length === 0) {
         multiDiviPatt = false;
         addSub = false;
@@ -128,7 +139,7 @@ function multDiv (equation) {
                     numBef = Number(equation[i-1]);
                     if (i > 0 && !Number.isNaN(numBef)) {
                         numAft = Number(equation[i+1]);
-                        let multResult = numBef / numAft;
+                        let divResult = numBef / numAft;
                         equation.splice(i - 1, 3, divResult);
                         i = Math.max(-1, i - 2);
                     } else {
@@ -279,6 +290,7 @@ function operation () {
     bracketsCon = true;
     
     
+    
     equation = equation
         .replace(/[×x]/g, " * ")
         .replace(/÷/g, " / ")
@@ -311,11 +323,14 @@ function operation () {
             if (raw !== "" && !Number.isNaN(num)) {
                 result += num;
             }
+            historyRes = true;
             lowerScr.textContent = result;
+            prevResult = result;
             equation = equation
                 .replace(/\*/g, "×")
                 .replace(/\//g, "÷")
             upperScr.textContent = equation;
+            
             
         } else {
             console.log("SyntaxError");
