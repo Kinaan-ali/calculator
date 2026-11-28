@@ -67,25 +67,32 @@ function multDiv (equation) {
                 addSub = false;
                 break;
             }
-            if (i > 0 && i < equation.length - 1) {
-                if (/\+/.test(equation[i]) || /\-/.test(equation[i])) {
-                    if (equation[i] === "-") {
-                        numBef = Number(equation[i-1]);
+            if (/\+/.test(equation[i]) || /\-/.test(equation[i])) {
+                if (equation[i] === "-" ) {
+                    
+                    numBef = Number(equation[i-1]);
+                    if (i > 0 && !Number.isNaN(numBef)) {
                         numAft = Number(equation[i+1]);
                         let subResult = numBef - numAft;
                         equation.splice(i - 1, 3, subResult);
                         i = Math.max(-1, i - 2);
-                    } 
-                    if (equation[i] === "+") {
-                        numBef = Number(equation[i-1]);
-                        numAft = Number(equation[i+1]);
-                        let addResult = numBef + numAft;
-                        equation.splice(i - 1, 3, addResult);
-                        i = Math.max(-1, i - 2);
-                    } 
-                }
+                    } else {
+                        numAft = equation[i+1] * -1;
+                        equation.splice(i, 2, numAft);
+                    }
+                    
+                } 
+                if (equation[i] === "+") {
+                    numBef = Number(equation[i-1]);
+                    numAft = Number(equation[i+1]);
+                    let addResult = numBef + numAft;
+                    equation.splice(i - 1, 3, addResult);
+                    i = Math.max(-1, i - 2);
+                } 
             }
         }
+        
+    
     }
 
     
