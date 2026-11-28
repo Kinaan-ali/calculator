@@ -30,6 +30,11 @@ function multDiv (equation) {
     multiDiviPatt = true;
     addSub = true;
     finalAdd = true;
+    if (equation.length === 0) {
+        multiDiviPatt = false;
+        addSub = false;
+        
+    }
 
     while(multiDiviPatt) {
         for (let i = 0; i < equation.length; i++) {    
@@ -101,6 +106,7 @@ function multDiv (equation) {
 
 
 function brackets(splitEquation) {
+    
     console.log("brackets function start");
     console.log(splitEquation);
     let bracketArray = [];
@@ -115,10 +121,16 @@ function brackets(splitEquation) {
         //find the closing bracket and the corresponding opening bracket
         closingBracket = splitEquation.indexOf(")");
         startingBracket = splitEquation.lastIndexOf("(", closingBracket);
+        if (closingBracket-startingBracket === 1) {
+            bracketsCon = false;
+            splitEquation.splice(startingBracket, 2);
+            break;
+        }
         //if either exists, go into the for loop
         if (closingBracket > -1 && startingBracket > -1) {
             //loop through the numbers beteen the closing brackets
             for (let v = startingBracket+ 1; v < closingBracket; v++) {
+                
                 //add them into a new array
                 bracketArray.push(splitEquation[v]);   
             }
