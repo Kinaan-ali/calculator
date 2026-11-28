@@ -4,18 +4,61 @@ let multiDiviPatt = true;
 let bracketsCon = true;
 let addSub = true;
 let error = false;
+let screen = document.getElementById("screen");
+let upperScr = document.getElementById("upper");
+
+let lowerScr = document.getElementById("lower");
+lowerScr.textContent = 0;
 
 let result = 0;
+
+let btns = document.querySelectorAll("button");
+let equals = document.getElementById("equals");
+// let delBtn = document.getElementById("delete");
+// let clrBtn = document.getElementById("clear");
+for (let i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', () => calculation(btns[i].textContent))
+    
+}
+equals.addEventListener('click', () => operation(equation))
+
+
+
+
+
+
+
 function calculation (token) {
     if (token === "=") {
         return;
+    } else if (token === "del") {
+        equation = equation.slice(0, -1);
+        lowerScr.textContent = equation;
+        
+        upperScr.textContent = "";
+    } else if (token === "AC") {
+        equation = "";
+        lowerScr.textContent = 0;
+        
+        upperScr.textContent = "";
+        console.log(equation);
+    } else {
+        equation = equation + token;
+        lowerScr.textContent = equation;
+        
+        upperScr.textContent = "";
+        console.log(equation);
     }
-    equation = equation + token;
-    lowerScr.textContent = equation;
-    console.log(equation);
+    // equation = equation + token;
+    // lowerScr.textContent = equation;
+    
+    // upperScr.textContent = "";
+    // console.log(equation);
 
     
 }
+
+
 
 function removeEmptyStrings (equation) {
     for (let i = 0; i < equation.length; i++) {
@@ -267,19 +310,27 @@ function operation () {
             if (raw !== "" && !Number.isNaN(num)) {
                 result += num;
             }
+            lowerScr.textContent = result;
+            equation = equation
+                .replace(/\*/g, "×")
+                .replace(/\//g, "÷")
+            upperScr.textContent = equation;
+            
         } else {
             console.log("SyntaxError");
+            lowerScr.textContent = "SyntaxError"
+            equation = equation
+                .replace(/\*/g, "×")
+                .replace(/\//g, "÷")
+            upperScr.textContent = equation + "?";
         }
         
 
 
     }
     
-    lowerScr.textContent = result;
-    equation = equation
-        .replace(/\*/g, "×")
-        .replace(/\//g, "÷")
-    upperScr.textContent = equation;
+    
+    
     equation = "";
     splitEquation= [];
     console.log("result:")
@@ -290,20 +341,10 @@ function operation () {
 }
 
 
-let btns = document.querySelectorAll("button");
-let equals = document.getElementById("equals");
-for (let i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', () => calculation(btns[i].textContent))
-    
-}
-// for (let i = 0; i < btns.length; i++) {
-//     btns[i].addEventListener('click', () => calculation(btns[i].textContent))
-// }
-
-screen = document.getElementById("screen");
-upperScr = document.getElementById("upper");
-
-lowerScr = document.getElementById("lower");
 
 
-equals.addEventListener('click', () => operation(equation))
+
+
+
+
+
